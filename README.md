@@ -85,6 +85,52 @@ The AI is restricted to emotional support, discussion of feelings, coping with
 personal difficulties, and general mental wellbeing. It refuses unrelated
 requests such as factual questions, schoolwork, coding, and content generation.
 
+### `POST /achievements/card`
+
+Renders the shareable square achievement card the app shows after a user hits
+a milestone. Send the logged-in user's Supabase access token:
+
+```http
+Authorization: Bearer your-supabase-access-token
+```
+
+```json
+{
+  "level": 3,
+  "totalXp": 120,
+  "streak": 5,
+  "journeysCompleted": 7,
+  "milestoneLabel": "Steady skies",
+  "tierLabel": "Steady companion",
+  "nextMilestone": { "label": "City hops", "hint": "2 more flights" },
+  "xpPerLevel": 50,
+  "maxLevel": 10
+}
+```
+
+`milestoneLabel`, `tierLabel`, and `nextMilestone` may be omitted or `null` —
+the renderer falls back to neutral copy. `level` must be an integer between
+`1` and `maxLevel` (default `10`); `xpPerLevel` defaults to `50`. Streak and
+journey counts must be non-negative integers.
+
+The response is always a `1080x1080` sRGB PNG returned as base64:
+
+```json
+{
+  "imageBase64": "<base64-encoded PNG bytes, no data: URL prefix>",
+  "mimeType": "image/png",
+  "width": 1080,
+  "height": 1080
+}
+```
+
+The endpoint returns `Cache-Control: no-store` and `Content-Type:
+application/json; charset=utf-8`. Errors are reported in the same shape as
+`/chat`: `401` for invalid sessions, `400` for bad payloads, `429` for rate
+limits, `503` with code `CARD_RENDERER_UNAVAILABLE` if the renderer cannot
+start, and `500` with code `CARD_RENDERER_FAILED` for any other renderer
+exception. Request bodies, bearer tokens, and rendered bytes are never logged.
+
 ## Abuse Controls
 
 The server applies per-IP rate limiting, a global cap on simultaneous model

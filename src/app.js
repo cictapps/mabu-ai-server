@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { createChatRouter } from "./routes/chat.js";
+import { createAchievementCardRouter } from "./routes/achievement-card.js";
 import { errorHandler, notFound } from "./middleware/error-handler.js";
 import { requestId } from "./middleware/request-id.js";
 
@@ -44,6 +45,14 @@ export function createApp({ config, mistralClient, authVerifier }) {
         maxHistoryItems: config.maxHistoryItems,
         maxPromptCharacters: config.maxPromptCharacters,
       },
+    }),
+  );
+  app.use(
+    "/achievements",
+    createAchievementCardRouter({
+      authVerifier,
+      rateLimit: config.cardRateLimit,
+      rateWindowMs: config.cardRateWindowMs,
     }),
   );
 

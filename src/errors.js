@@ -34,3 +34,23 @@ export class UpstreamError extends AppError {
     this.name = "UpstreamError";
   }
 }
+
+export class RendererError extends AppError {
+  constructor(
+    message = "The achievement card renderer is temporarily unavailable",
+    options,
+  ) {
+    super(503, "CARD_RENDERER_UNAVAILABLE", message, options);
+    this.name = "RendererError";
+  }
+}
+
+export class CardRenderError extends AppError {
+  constructor(
+    message = "Failed to render the achievement card",
+    options,
+  ) {
+    super(500, "CARD_RENDERER_FAILED", message, options);
+    this.name = "CardRenderError";
+  }
+}

@@ -27,6 +27,8 @@ export function loadConfig(env = process.env) {
     supabaseUrl: env.SUPABASE_URL?.trim().replace(/\/+$/, "") ?? "",
     chatRateLimit: parseInteger(env.CHAT_RATE_LIMIT, 10),
     chatRateWindowMs: parseInteger(env.CHAT_RATE_WINDOW_MS, 60_000),
+    cardRateLimit: parseInteger(env.CARD_RATE_LIMIT, 30),
+    cardRateWindowMs: parseInteger(env.CARD_RATE_WINDOW_MS, 60_000),
     maxConcurrentChats: parseInteger(env.MAX_CONCURRENT_CHATS, 8),
     maxMessageLength: parseInteger(env.MAX_MESSAGE_LENGTH, 2_000),
     maxHistoryItems: parseInteger(env.MAX_HISTORY_ITEMS, 12),
