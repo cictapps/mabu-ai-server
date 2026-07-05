@@ -3,6 +3,7 @@ import express from "express";
 import helmet from "helmet";
 import { createChatRouter } from "./routes/chat.js";
 import { createAchievementCardRouter } from "./routes/achievement-card.js";
+import { landingPage, privacyPage, termsPage } from "./routes/pages.js";
 import { errorHandler, notFound } from "./middleware/error-handler.js";
 import { requestId } from "./middleware/request-id.js";
 
@@ -22,7 +23,25 @@ export function createApp({ config, mistralClient, authVerifier }) {
   );
   app.use(requestId);
   app.use(express.json({ limit: "32kb" }));
+  app.use(
+    "/astryx/core",
+    express.static("node_modules/@astryxdesign/core/src", { maxAge: "1h" }),
+  );
+  app.use(
+    "/astryx/core",
+    express.static("node_modules/@astryxdesign/core/dist", { maxAge: "1h" }),
+  );
+  app.use(
+    "/astryx/theme-neutral",
+    express.static("node_modules/@astryxdesign/theme-neutral/dist", {
+      maxAge: "1h",
+    }),
+  );
+  app.use(express.static("public", { maxAge: "1h" }));
 
+  app.get("/", landingPage);
+  app.get("/privacy", privacyPage);
+  app.get("/terms", termsPage);
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
   });
